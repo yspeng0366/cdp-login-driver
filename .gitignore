@@ -1,0 +1,7 @@
+node_modules/
+*.log
+config.yaml
+config.json
+*.code.txt
+code*.txt
+.DS_Store

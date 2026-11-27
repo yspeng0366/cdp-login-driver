@@ -1,0 +1,35 @@
+# Copy to config.yaml and fill in your own values.
+# All values below are examples, not real accounts or addresses.
+# Never commit a real identifier, code, or mailbox credential.
+# Codes are files outside this repo; the driver only polls them.
+
+# Page the login starts on (example only).
+login_url: https://example.com/login
+# Chromium DevTools HTTP endpoint (example: a browser on this machine).
+cdp_http: http://127.0.0.1:9222
+# Identifier typed at stage 0, e.g. an email (example only).
+identifier: user@example.com
+# Log file. Codes and identifiers are redacted before writing.
+log_file: driver.log
+# Seconds to keep the session alive after login (example: 120).
+keepalive_seconds: 120
+# Button texts tried when no input is visible yet (example).
+button_texts:
+  - use phone or email
+# One stage per one-time code. wait_for is the page marker that says
+# "this stage is asking for a code". code_file is polled until a new
+# code appears; it must live outside the repo (example paths).
+stages:
+  - wait_for: enter your code
+    code_file: /tmp/example-code-1.txt
+    timeout_minutes: 15
+    submit_texts:
+      - next
+      - continue
+  - wait_for: authenticator
+    code_file: /tmp/example-code-2.txt
+    timeout_minutes: 10
+    submit_texts:
+      - next
+      - continue
+      - confirm
